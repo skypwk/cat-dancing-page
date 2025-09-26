@@ -1,0 +1,720 @@
+/* 춤추는 고양이 컨테이너 스타일링 */
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* 고양이 래퍼 - 애니메이션이 적용될 영역 */
+.cat-wrapper {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* 춤추는 고양이 기본 스타일 */
+.dancing-cat {
+  width: 200px;
+  height: 200px;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* 춤추는 애니메이션 - 기본 댄스 */
+.dancing-cat.dancing {
+  animation:
+    catDance 2s infinite ease-in-out,
+    catBounce 1s infinite ease-in-out,
+    catSway 3s infinite ease-in-out;
+}
+
+.dancing-cat.paused {
+  animation-play-state: paused;
+  filter: grayscale(30%);
+}
+
+.dancing-cat:hover {
+  filter: brightness(1.1) saturate(1.2);
+  transform: scale(1.05);
+}
+
+/* 메인 댄스 애니메이션 - 좌우 흔들기 + 회전 */
+@keyframes catDance {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateX(-15px) rotate(-5deg) scale(1.05);
+  }
+  50% {
+    transform: translateX(0) rotate(0deg) scale(1.1);
+  }
+  75% {
+    transform: translateX(15px) rotate(5deg) scale(1.05);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+/* 점프 애니메이션 */
+@keyframes catBounce {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-30px) scaleY(0.9);
+  }
+}
+
+/* 부드러운 좌우 스웨이 */
+@keyframes catSway {
+  0%, 100% {
+    transform: rotateZ(0deg);
+  }
+  33% {
+    transform: rotateZ(-3deg);
+  }
+  66% {
+    transform: rotateZ(3deg);
+  }
+}
+
+/* 추가 애니메이션 변형들 */
+@keyframes catSpin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes catWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  25% {
+    transform: rotate(-8deg) scaleX(0.95);
+  }
+  75% {
+    transform: rotate(8deg) scaleX(0.95);
+  }
+}
+
+@keyframes catPulse {
+  0%, 100% {
+    transform: scale(1) rotateZ(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotateZ(2deg);
+  }
+}
+
+/* 제목 스타일링 */
+.title {
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: titleGlow 2s infinite alternate;
+}
+
+.title h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.title p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow:
+      2px 2px 4px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(255, 255, 255, 0.3);
+  }
+  to {
+    text-shadow:
+      2px 2px 4px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(255, 140, 66, 0.6);
+  }
+}
+
+/* 컨트롤 버튼 스타일링 */
+.controls {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toggle-btn {
+  background: linear-gradient(135deg, #FF8C42, #FF6B35);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+  transition: all 0.3s ease;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-btn:hover {
+  background: linear-gradient(135deg, #FF6B35, #FF4500);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.6);
+  transform: translateY(-2px);
+}
+
+.toggle-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+}
+
+/* 키보드 접근성 */
+.toggle-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+/* 배경 파티클 효과 (선택사항) */
+.dancing-cat-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(255, 140, 66, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+  animation: backgroundShift 10s infinite ease-in-out;
+}
+
+@keyframes backgroundShift {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* ========== 반응형 디자인 ========== */
+
+/* 태블릿 (768px ~ 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .dancing-cat {
+    width: 180px;
+    height: 180px;
+  }
+
+  .title h1 {
+    font-size: 2.2rem;
+  }
+
+  .title p {
+    font-size: 1.1rem;
+  }
+
+  .toggle-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  /* 애니메이션 강도 조절 */
+  @keyframes catDance {
+    0% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translateX(-12px) rotate(-4deg) scale(1.04);
+    }
+    50% {
+      transform: translateX(0) rotate(0deg) scale(1.08);
+    }
+    75% {
+      transform: translateX(12px) rotate(4deg) scale(1.04);
+    }
+    100% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes catBounce {
+    0%, 100% {
+      transform: translateY(0) scaleY(1);
+    }
+    50% {
+      transform: translateY(-25px) scaleY(0.95);
+    }
+  }
+}
+
+/* 모바일 (480px ~ 767px) */
+@media (max-width: 767px) and (min-width: 480px) {
+  .dancing-cat-container {
+    gap: 25px;
+    padding: 15px;
+  }
+
+  .dancing-cat {
+    width: 160px;
+    height: 160px;
+  }
+
+  .title h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .title p {
+    font-size: 1rem;
+  }
+
+  .toggle-btn {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    border-radius: 20px;
+  }
+
+  /* 모바일용 애니메이션 최적화 */
+  @keyframes catDance {
+    0% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translateX(-10px) rotate(-3deg) scale(1.03);
+    }
+    50% {
+      transform: translateX(0) rotate(0deg) scale(1.06);
+    }
+    75% {
+      transform: translateX(10px) rotate(3deg) scale(1.03);
+    }
+    100% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes catBounce {
+    0%, 100% {
+      transform: translateY(0) scaleY(1);
+    }
+    50% {
+      transform: translateY(-20px) scaleY(0.96);
+    }
+  }
+
+  /* 호버 효과 터치 디바이스에서 조절 */
+  .dancing-cat:hover {
+    filter: brightness(1.05) saturate(1.1);
+    transform: scale(1.03);
+  }
+}
+
+/* 소형 모바일 (최대 479px) */
+@media (max-width: 479px) {
+  .dancing-cat-container {
+    gap: 20px;
+    padding: 10px;
+    min-height: 100vh;
+  }
+
+  .dancing-cat {
+    width: 140px;
+    height: 140px;
+  }
+
+  .title h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+
+  .title p {
+    font-size: 0.9rem;
+  }
+
+  .toggle-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(255, 140, 66, 0.3);
+  }
+
+  .toggle-btn:hover {
+    box-shadow: 0 4px 16px rgba(255, 140, 66, 0.5);
+    transform: translateY(-1px);
+  }
+
+  /* 소형 디바이스용 애니메이션 단순화 */
+  @keyframes catDance {
+    0% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translateX(-8px) rotate(-2deg) scale(1.02);
+    }
+    50% {
+      transform: translateX(0) rotate(0deg) scale(1.04);
+    }
+    75% {
+      transform: translateX(8px) rotate(2deg) scale(1.02);
+    }
+    100% {
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes catBounce {
+    0%, 100% {
+      transform: translateY(0) scaleY(1);
+    }
+    50% {
+      transform: translateY(-15px) scaleY(0.97);
+    }
+  }
+
+  /* 터치 친화적 버튼 크기 조절 */
+  .toggle-btn {
+    min-height: 44px; /* iOS 터치 가이드라인 */
+    min-width: 44px;
+  }
+
+  /* 호버 효과 터치에서 제거 */
+  @media (hover: none) and (pointer: coarse) {
+    .dancing-cat:hover {
+      filter: none;
+      transform: none;
+    }
+
+    .toggle-btn:hover {
+      background: linear-gradient(135deg, #FF8C42, #FF6B35);
+      box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+      transform: none;
+    }
+  }
+}
+
+/* 초소형 디바이스 (320px 이하) */
+@media (max-width: 320px) {
+  .dancing-cat {
+    width: 120px;
+    height: 120px;
+  }
+
+  .title h1 {
+    font-size: 1.6rem;
+  }
+
+  .title p {
+    font-size: 0.8rem;
+  }
+
+  .toggle-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+/* 고해상도 디스플레이 최적화 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .dancing-cat {
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+  }
+}
+
+/* 다크모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .title {
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  .toggle-btn {
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+  }
+}
+
+/* 저전력 모드 또는 애니메이션 비선호 사용자 */
+@media (prefers-reduced-motion: reduce) {
+  .dancing-cat.dancing {
+    animation: none;
+  }
+
+  .title {
+    animation: none;
+  }
+
+  .dancing-cat-container::before {
+    animation: none;
+  }
+
+  /* 정적 상태에서도 매력적으로 */
+  .dancing-cat {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+  }
+}
+
+/* 가로 방향 (랜드스케이프) 최적화 */
+@media (orientation: landscape) and (max-height: 600px) {
+  .dancing-cat-container {
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .title {
+    text-align: left;
+    margin-left: 20px;
+  }
+
+  .controls {
+    order: 3;
+  }
+}
+
+/* ========== 추가 컨트롤 기능 스타일링 ========== */
+
+/* 키보드 힌트 */
+.keyboard-hint {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* 애니메이션 컨트롤 패널 */
+.animation-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  min-width: 280px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 주 컨트롤 버튼 (시작/멈춤) */
+.control-btn.primary {
+  background: linear-gradient(135deg, #FF8C42, #FF6B35);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+  transition: all 0.3s ease;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  align-self: center;
+}
+
+.control-btn.primary:hover {
+  background: linear-gradient(135deg, #FF6B35, #FF4500);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.6);
+  transform: translateY(-2px);
+}
+
+.control-btn.primary.stop {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.control-btn.primary.stop:hover {
+  background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+/* 속도 컨트롤 */
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.speed-slider {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8C42, #FF6B35);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.4);
+  transition: all 0.3s ease;
+}
+
+.speed-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 12px rgba(255, 140, 66, 0.6);
+}
+
+.speed-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8C42, #FF6B35);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.4);
+}
+
+.speed-display {
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  min-width: 35px;
+  text-align: center;
+}
+
+/* 애니메이션 스타일 버튼들 */
+.animation-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.animation-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.animation-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.animation-btn.active {
+  background: linear-gradient(135deg, #FF8C42, #FF6B35);
+  border-color: #FF8C42;
+  box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+}
+
+/* 재미있는 정보 섹션 */
+.fun-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin-top: 20px;
+}
+
+.fact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+}
+
+.fact-item .emoji {
+  font-size: 1.2rem;
+}
+
+/* 클릭 가능한 고양이 표시 */
+.dancing-cat {
+  cursor: pointer;
+  user-select: none;
+}
+
+.dancing-cat:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* 모바일에서 컨트롤 패널 최적화 */
+@media (max-width: 767px) {
+  .animation-controls {
+    min-width: auto;
+    width: 100%;
+    max-width: 320px;
+    padding: 15px;
+  }
+
+  .animation-buttons {
+    justify-content: center;
+  }
+
+  .animation-btn {
+    flex: 1;
+    min-width: 90px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .fun-facts {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .fact-item {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .keyboard-hint {
+    font-size: 0.8rem;
+  }
+}
